@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>fallback-curator</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">◆</span>
+      <div>
+        <div class="brand-title">fallback-curator</div>
+        <div class="brand-sub">lexical retrieval first, embeddings only for survivors</div>
+      </div>
+    </div>
+    <div id="corpusStats" class="corpus-stats">loading corpus…</div>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="panel">
+        <h2>Analyst Input</h2>
+
+        <label>Quick start from an example</label>
+        <select id="examplePicker">
+          <option value="">— custom query —</option>
+        </select>
+
+        <label>Topic</label>
+        <input id="fTopic" type="text" placeholder="e.g. savings account closure" />
+
+        <label>Description / intent</label>
+        <textarea id="fDescription" rows="3" placeholder="What is this content about? What does the customer want?"></textarea>
+
+        <label>Positive examples <span class="hint">one per line</span></label>
+        <textarea id="fPositive" rows="3" placeholder="How do I close my savings account?&#10;Can I shut down my account?"></textarea>
+
+        <label>Negative examples <span class="hint">one per line, optional</span></label>
+        <textarea id="fNegative" rows="2" placeholder="Why was my account closed?"></textarea>
+
+        <label>Keywords <span class="hint">comma-separated, optional</span></label>
+        <input id="fKeywords" type="text" placeholder="close, closure, cancel, terminate" />
+
+        <div class="row">
+          <div class="col">
+            <label>Preset</label>
+            <select id="fPreset">
+              <option value="balanced" selected>Balanced</option>
+              <option value="precision">Precision</option>
+              <option value="discovery">Discovery</option>
+            </select>
+          </div>
+          <div class="col">
+            <label>Max examples</label>
+            <input id="fMaxExamples" type="number" value="50" min="5" max="1000" />
+          </div>
+        </div>
+
+        <button id="runBtn" class="btn-primary">Run curation</button>
+        <div id="runStatus" class="run-status"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Recent runs</h2>
+        <div id="runsList" class="runs-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <div id="emptyState" class="empty-state">
+        <p>Fill in the analyst input on the left (or pick an example) and click <b>Run curation</b>.</p>
+        <p class="hint">This searches your configured historical fallback corpus with no precomputed embeddings: cheap lexical retrieval first, then embeddings generated only for the surviving candidates.</p>
+      </div>
+
+      <div id="results" class="results" style="display:none">
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Funnel</h2>
+            <div id="funnelMeta" class="muted"></div>
+          </div>
+          <div id="funnel" class="funnel"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Clusters</h2>
+            <div class="muted">subtopics discovered among the curated set</div>
+          </div>
+          <div id="clusters" class="clusters"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Curated examples</h2>
+            <div class="header-actions">
+              <input id="filterBox" type="text" placeholder="filter…" />
+              <button id="verifyBtn" class="btn-secondary">Run LLM verification on this set</button>
+            </div>
+          </div>
+          <div id="verifyStatus" class="run-status"></div>
+          <table class="examples-table">
+            <thead>
+              <tr>
+                <th>#</th><th>Utterance</th><th>Cluster</th><th>Cohesion</th><th>Separation</th>
+                <th>Final</th><th>Sources</th><th>Verify</th>
+              </tr>
+            </thead>
+            <tbody id="examplesBody"></tbody>
+          </table>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="evidenceModal" class="modal" style="display:none">
+  <div class="modal-card">
+    <button id="closeModal" class="modal-close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

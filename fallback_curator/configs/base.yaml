@@ -1,0 +1,113 @@
+# Balanced preset -- the default. Moderate thresholds, moderate diversity,
+# verification off (opt-in). Every other preset overlays this file, so it
+# only needs to list what it changes.
+profile: balanced
+seed: 42
+
+models:
+  embedding:
+    backend: sentence_transformers
+    model: "sentence-transformers/all-MiniLM-L6-v2"
+    device: null
+    trust_remote_code: false
+    batch_size: 64
+    normalize: true
+    max_length: null
+    pooling: mean
+    model_kwargs: {}
+    encode_kwargs: {}
+    tokenizer_kwargs: {}
+  llm:
+    base_url: "https://api.openai.com/v1"
+    api_key_env: "OPENAI_API_KEY"
+    model: "gpt-4o-mini"
+    temperature: 0.0
+    top_p: 1.0
+    max_tokens: 120
+    stop: null
+    timeout_seconds: 60
+    max_retries: 3
+    extra_body: {}
+
+data_source:
+  backend: local_file
+  local_file:
+    format: auto
+    column_map:
+      utterance_id: utterance_id
+      utterance_text: utterance_text
+      session_id: session_id
+      message_id: message_id
+      event_date: event_date
+  sample_size: null
+  sample_seed: 42
+
+retrieval:
+  keyword_enabled: true
+  ngram_enabled: true
+  ngram_sizes: [2, 3]
+  tfidf_enabled: true
+  bm25_enabled: true
+  fuzzy_enabled: true
+  phrase_matching_enabled: true
+  fuzzy_score_cutoff: 78.0
+  tfidf_top_k: 5000
+  bm25_top_k: 5000
+  fuzzy_top_k: 2000
+  keyword_top_k: 5000
+  weight_lexical: 0.40
+  weight_phrase: 0.25
+  weight_keyword_coverage: 0.20
+  weight_fuzzy: 0.15
+  short_utterance_token_threshold: 3
+  short_utterance_lexical_boost: 0.25
+  reduction_strategy: top_k
+  candidate_cap: 8000
+  candidate_percentile: 99.0
+  candidate_score_threshold: 0.05
+
+semantic:
+  enabled: true
+  semantic_top_k: 2000
+  similarity_threshold: 0.15
+  use_percentile_reduction: true
+  semantic_top_percentile: 80.0
+  prototype_aggregation: weighted_topk
+  prototype_topk: 3
+  use_contrastive: true
+  contrastive_weight: 0.35
+
+hybrid:
+  weight_lexical: 0.25
+  weight_semantic: 0.55
+  weight_phrase: 0.10
+  weight_coverage: 0.10
+
+dedup:
+  near_dup_cosine_threshold: 0.965
+  near_dup_token_jaccard_threshold: 0.90
+
+clustering:
+  algorithm: hdbscan
+  min_cluster_size: 5
+  min_samples: 3
+  use_umap: false
+  umap_min_candidates: 500
+  umap_n_neighbors: 15
+  umap_n_components: 10
+
+selection:
+  max_examples: 200
+  cohesion_weight: 0.65
+  diversity_weight: 0.35
+  redundancy_threshold: 0.90
+  per_cluster_cap_fraction: 0.35
+  min_cohesion_floor: 0.40
+  min_lexical_corroboration: 0.05
+  semantic_only_confidence_bar: 0.65
+
+verification:
+  enabled: false
+  max_candidates: 60
+  confidence_threshold: 0.70
+  shortlist_multiplier: 2.5

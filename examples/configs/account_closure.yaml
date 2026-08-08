@@ -1,0 +1,19 @@
+# Example QueryProfile -- matches spec §7's own worked example almost
+# verbatim. Try it against the bundled sample dataset:
+#
+#   fallback-curator run --profile examples/configs/account_closure.yaml
+#
+topic: "Close savings account"
+description: "Customer wants information about closing their savings account."
+positive_examples:
+  - "How do I close my savings account?"
+  - "Can I shut down my savings account?"
+negative_examples:
+  - "Why was my account closed?"
+  - "How do I open a savings account?"
+keywords:
+  - "close"
+  - "closure"
+  - "cancel"
+  - "terminate"
+max_examples: 25

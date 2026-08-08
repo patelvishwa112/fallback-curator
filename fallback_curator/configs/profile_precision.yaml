@@ -1,0 +1,32 @@
+# Precision preset: "I want a very clean dataset, even if it's smaller
+# than max_examples." High cohesion floor, verification on by default,
+# low candidate volume, percentile threshold biased toward the top slice.
+profile: precision
+
+retrieval:
+  candidate_cap: 3000
+  candidate_score_threshold: 0.12
+
+semantic:
+  semantic_top_k: 800
+  similarity_threshold: 0.20
+  use_percentile_reduction: true
+  semantic_top_percentile: 70.0
+  contrastive_weight: 0.50
+
+hybrid:
+  weight_semantic: 0.60
+  weight_lexical: 0.20
+
+selection:
+  cohesion_weight: 0.80
+  diversity_weight: 0.20
+  redundancy_threshold: 0.85
+  min_cohesion_floor: 0.55
+  min_lexical_corroboration: 0.08
+  semantic_only_confidence_bar: 0.70
+
+verification:
+  enabled: true
+  max_candidates: 250
+  confidence_threshold: 0.80

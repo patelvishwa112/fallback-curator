@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.DS_Store
+.ipynb_checkpoints/
+
+# runtime artifacts a user's own run produces -- never committed
+artifacts/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+llm_cache/
+eval_cache/
+
+# secrets -- API keys belong in the environment, never in a config file or repo
+.env
+*.env.local

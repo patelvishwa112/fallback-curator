@@ -1,0 +1,32 @@
+# Discovery preset: "I'm exploring what content opportunities exist."
+# Lower retrieval thresholds, higher recall, higher candidate volume,
+# higher diversity weight, verification off.
+profile: discovery
+
+retrieval:
+  candidate_cap: 15000
+  candidate_score_threshold: 0.02
+  fuzzy_score_cutoff: 70.0
+
+semantic:
+  semantic_top_k: 4000
+  similarity_threshold: 0.10
+  use_percentile_reduction: true
+  semantic_top_percentile: 60.0
+  contrastive_weight: 0.20
+
+hybrid:
+  weight_semantic: 0.50
+  weight_lexical: 0.30
+
+selection:
+  cohesion_weight: 0.45
+  diversity_weight: 0.55
+  redundancy_threshold: 0.95
+  per_cluster_cap_fraction: 0.20
+  min_cohesion_floor: 0.25
+  min_lexical_corroboration: 0.02
+  semantic_only_confidence_bar: 0.60
+
+verification:
+  enabled: false

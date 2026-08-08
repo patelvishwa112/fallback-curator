@@ -1,0 +1,81 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fallback-curator"
+version = "0.1.0"
+description = "Mine historical chatbot fallback utterances into a bounded, diverse, high-precision curated dataset -- lexical retrieval first, embeddings only for survivors, no precomputed embeddings required."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Vishwa Patel" }]
+keywords = ["nlp", "chatbot", "information-retrieval", "bm25", "embeddings", "clustering", "data-curation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+# Base install is deliberately light: works with NO local ML model download
+# and NO network calls (lexical-only mode) out of the box. Embedding/LLM/
+# data-source backends are opt-in extras -- see docs/GETTING_STARTED.md.
+dependencies = [
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=16.0",
+    "scikit-learn>=1.4",
+    "scipy>=1.13",
+    "rapidfuzz>=3.6",
+    "jinja2>=3.1",
+    "typer>=0.12",
+]
+
+[project.optional-dependencies]
+# Local embedding models via sentence-transformers or raw transformers.
+embeddings = [
+    "sentence-transformers>=3.0",
+    "transformers>=4.40",
+    "torch>=2.2",
+]
+# Clustering backend (Stage 9). Split out because hdbscan needs a C build
+# toolchain on some platforms; the pipeline degrades gracefully without it
+# (falls back to singleton "clusters", see docs/CONFIGURATION.md).
+clustering = ["hdbscan>=0.8.36", "umap-learn>=0.5.6"]
+# Any OpenAI-compatible endpoint (OpenAI, Azure OpenAI, Ollama, vLLM, LM
+# Studio, oMLX-serve, ...) for the optional SLM verification stage.
+llm = ["openai>=1.30"]
+# BigQuery data source.
+bigquery = ["google-cloud-bigquery>=3.20", "db-dtypes>=1.2"]
+# Generic SQL data source (Postgres/MySQL/Snowflake/etc via one driver-agnostic interface).
+sql = ["sqlalchemy>=2.0"]
+# Interactive local UI.
+ui = ["fastapi>=0.110", "uvicorn[standard]>=0.29"]
+dev = ["pytest>=8.0", "pytest-cov", "ruff", "httpx>=0.27"]
+# Everything -- the experience most people installing this actually want.
+all = ["fallback-curator[embeddings,clustering,llm,bigquery,sql,ui]"]
+
+[project.urls]
+Homepage = "https://github.com/patelvishwa112/fallback-curator"
+Documentation = "https://github.com/patelvishwa112/fallback-curator/tree/main/docs"
+Issues = "https://github.com/patelvishwa112/fallback-curator/issues"
+
+[project.scripts]
+fallback-curator = "fallback_curator.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fallback_curator"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: real (non-mocked) model calls, e.g. downloading and running a tiny embedding model -- skipped automatically if the relevant extra isn't installed, run explicitly with `-m integration`",
+]

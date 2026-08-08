@@ -1,0 +1,147 @@
+utterance_id,session_id,message_id,event_date,utterance_text,topic
+u00056,session_36,m00056,2025-05-13,HOW DO I APPLY FOR A PERSONAL LOAN?,loan_application
+u00063,session_74,m00063,2025-05-21,loan application status,loan_application
+u00118,session_149,m00118,2025-06-10,Can I open a joint account with my spouse?,background
+u00123,session_38,m00123,2025-12-16,Can I use Apple Pay with my card?,background
+u00052,session_111,m00052,2025-08-02,RESET PASSWORD,password_reset
+u00002,session_140,m00002,2025-04-30,can i shut down my checking account online,account_closure
+u00146,session_104,m00146,2025-01-20,Can minors have their own account?,background
+u00079,session_95,m00079,2025-07-03,direct deposit not showing,direct_deposit
+u00023,session_165,m00023,2025-06-16,What is the APR on my credit card?,apr_fees
+u00125,session_148,m00125,2025-02-12,How do I set up account alerts?,background
+u00071,session_64,m00071,2025-07-31,the app shows the wrong balance,mobile_app_issues
+u00114,session_84,m00114,2025-06-08,How do I set up a savings goal in the app?,background
+u00076,session_3,m00076,2025-06-16,My direct deposit didn't show up this month,direct_deposit
+u00005,session_108,m00005,2025-04-17,"I don't need this account anymore, how do I close it",account_closure
+u00058,session_26,m00058,2025-08-20,What documents do I need for a loan application?,loan_application
+u00064,session_143,m00064,2025-08-10,apply for loan,loan_application
+u00135,session_161,m00135,2025-05-27,How do I dispute my credit score?,background
+u00059,session_4,m00059,2025-01-31,How long does loan approval take?,loan_application
+u00077,session_26,m00077,2025-08-28,How do I change my direct deposit information?,direct_deposit
+u00050,session_34,m00050,2025-05-28,How do I change my login credentials?,password_reset
+u00057,session_20,m00057,2025-08-10,WHAT'S THE STATUS OF MY MORTGAGE APPLICATION?,loan_application
+u00133,session_122,m00133,2025-10-13,How do I add a beneficiary to my account,background
+u00090,session_177,m00090,2025-10-20,how do i download my account statement,statement_request
+u00129,session_32,m00129,2025-09-28,test,background
+u00134,session_164,m00134,2025-08-24,Do you support Zelle transfers?,background
+u00095,session_105,m00095,2025-07-06,download statement,statement_request
+u00126,session_103,m00126,2025-04-15,thanks,background
+u00019,session_164,m00019,2025-08-30,Why is my account suddenly restricted?,account_closed_unexpectedly
+u00106,session_67,m00106,2025-06-24,How do I speak to a human representative,background
+u00025,session_150,m00025,2025-10-08,What's the interest rate on a personal loan?,apr_fees
+u00008,session_24,m00008,2025-04-26,Is there a fee to close my account early?,account_closure
+u00138,session_178,m00138,2025-02-16,can i get a business account?,background
+u00037,session_126,m00037,2025-10-04,"I didn't make this purchase, how do I report it?",card_dispute
+u00068,session_41,m00068,2025-09-07,"The app won't load, is there an outage?",mobile_app_issues
+u00069,session_48,m00069,2025-02-04,How do I update the banking app,mobile_app_issues
+u00083,session_30,m00083,2025-02-28,What's the daily limit for wire transfers,wire_transfer
+u00127,session_28,m00127,2025-05-10,ok got it,background
+u00038,session_79,m00038,2025-01-15,someone used my card without permission,card_dispute
+u00065,session_76,m00065,2025-12-10,mortgage status,loan_application
+u00099,session_69,m00099,2025-12-14,How does overdraft protection work?,overdraft
+u00104,session_72,m00104,2025-05-28,declined insufficient funds,overdraft
+u00143,session_100,m00143,2025-09-07,how do i increase my credit limit?,background
+u00085,session_176,m00085,2025-11-11,How long does a wire transfer take to arrive?,wire_transfer
+u00018,session_42,m00018,2025-11-27,"SOMEONE CLOSED MY ACCOUNT, WHAT HAPPENED?",account_closed_unexpectedly
+u00062,session_100,m00062,2025-02-05,HOW DO I APPLY FOR A HOME EQUITY LOAN,loan_application
+u00034,session_28,m00034,2025-09-19,monthly fee?,apr_fees
+u00012,session_93,m00012,2025-06-05,how to cancel acct,account_closure
+u00145,session_125,m00145,2025-04-28,How do I add a co-signer to my loan?,background
+u00092,session_79,m00092,2025-10-15,where can i find my transaction history,statement_request
+u00046,session_6,m00046,2025-03-08,"I can't log into my account, forgot my password",password_reset
+u00030,session_3,m00030,2025-10-03,How do I avoid monthly service charges?,apr_fees
+u00041,session_141,m00041,2025-03-11,"this charge looks suspicious, what do i do?",card_dispute
+u00024,session_144,m00024,2025-08-28,how much are your account maintenance fees,apr_fees
+u00091,session_150,m00091,2025-03-23,I need my tax documents for this year,statement_request
+u00112,session_171,m00112,2025-12-15,CAN I ORDER NEW CHECKS?,background
+u00072,session_108,m00072,2025-10-29,app keeps crashing,mobile_app_issues
+u00053,session_14,m00053,2025-07-06,locked out,password_reset
+u00027,session_29,m00027,2025-09-23,Can you explain the APY on my savings account?,apr_fees
+u00066,session_139,m00066,2025-04-27,The mobile app keeps crashing when I try to check my balance,mobile_app_issues
+u00001,session_63,m00001,2025-11-29,how do i close my savings account?,account_closure
+u00087,session_71,m00087,2025-02-01,wire transfer failed,wire_transfer
+u00042,session_109,m00042,2025-03-31,How long does a dispute investigation take?,card_dispute
+u00089,session_110,m00089,2025-05-20,TRANSFER LIMIT,wire_transfer
+u00108,session_81,m00108,2025-03-02,"This is ridiculous, I've been waiting for 20 minutes",background
+u00088,session_164,m00088,2025-01-28,international wire fees,wire_transfer
+u00130,session_136,m00130,2025-08-27,how do i close a support ticket?,background
+u00111,session_176,m00111,2025-01-06,How do I update my mailing address?,background
+u00105,session_138,m00105,2025-07-04,opt out of overdraft,overdraft
+u00016,session_69,m00016,2025-03-30,Why was my account closed without notice?,account_closed_unexpectedly
+u00039,session_21,m00039,2025-05-08,how do i file a chargeback?,card_dispute
+u00081,session_136,m00081,2025-11-15,change direct deposit info,direct_deposit
+u00102,session_59,m00102,2025-07-04,How do I avoid overdraft fees?,overdraft
+u00010,session_138,m00010,2025-05-21,I want to shut down my savings account before the end of the month,account_closure
+u00141,session_179,m00141,2025-08-09,How do I set a travel notice on my card?,background
+u00051,session_122,m00051,2025-10-25,I forgot my username and password,password_reset
+u00124,session_157,m00124,2025-01-18,what's the interest rate on your cds?,background
+u00074,session_68,m00074,2025-04-20,mobile deposit not working,mobile_app_issues
+u00082,session_170,m00082,2025-01-10,How do I send an international wire transfer?,wire_transfer
+u00103,session_85,m00103,2025-04-30,overdraft fee,overdraft
+u00075,session_118,m00075,2025-07-27,how do i set up direct deposit for my paycheck?,direct_deposit
+u00014,session_60,m00014,2025-05-02,shut down my acount,account_closure
+u00040,session_137,m00040,2025-02-18,I was charged twice for the same purchase,card_dispute
+u00021,session_103,m00021,2025-05-03,account closed suddenly,account_closed_unexpectedly
+u00093,session_11,m00093,2025-07-11,How do I get a paper statement mailed to me?,statement_request
+u00094,session_27,m00094,2025-07-08,I need a statement from six months ago,statement_request
+u00078,session_34,m00078,2025-02-12,Can I split my direct deposit between two accounts?,direct_deposit
+u00139,session_105,m00139,2025-03-25,How do I link an external bank account,background
+u00048,session_18,m00048,2025-02-11,I'm locked out of my account,password_reset
+u00136,session_74,m00136,2025-05-08,What's your privacy policy,background
+u00060,session_43,m00060,2025-02-22,Can I check my loan eligibility online?,loan_application
+u00028,session_109,m00028,2025-03-25,What are the fees for international transactions?,apr_fees
+u00073,session_67,m00073,2025-12-08,app wont open,mobile_app_issues
+u00015,session_94,m00015,2025-02-26,close my account pls,account_closure
+u00086,session_65,m00086,2025-11-26,What are the fees for an international wire?,wire_transfer
+u00116,session_45,m00116,2025-08-09,What credit cards do you offer?,background
+u00017,session_156,m00017,2025-12-31,My account got closed and I don't know why,account_closed_unexpectedly
+u00031,session_138,m00031,2025-12-20,apr,apr_fees
+u00020,session_15,m00020,2025-12-24,"My account was terminated, how do I appeal?",account_closed_unexpectedly
+u00080,session_78,m00080,2025-05-31,SET UP DIRECT DEPOSIT,direct_deposit
+u00115,session_50,m00115,2025-07-31,Do you offer student accounts?,background
+u00026,session_36,m00026,2025-07-29,Why was I charged a monthly fee?,apr_fees
+u00032,session_76,m00032,2025-05-22,what are the fees,apr_fees
+u00004,session_144,m00004,2025-04-27,How do I terminate my account permanently?,account_closure
+u00122,session_61,m00122,2025-11-19,How do I enable two-factor authentication?,background
+u00006,session_2,m00006,2025-04-28,What happens to my balance if I close my account?,account_closure
+u00109,session_99,m00109,2025-08-17,What are your customer service hours?,background
+u00100,session_10,m00100,2025-03-28,My transaction was declined due to insufficient funds,overdraft
+u00009,session_155,m00009,2025-07-19,how long does it take to close an account?,account_closure
+u00128,session_179,m00128,2025-08-11,hi,background
+u00029,session_120,m00029,2025-11-07,is there a minimum balance fee?,apr_fees
+u00045,session_116,m00045,2025-12-04,didnt make this purchse,card_dispute
+u00140,session_53,m00140,2025-06-24,What happens to my rewards points if I don't use them?,background
+u00070,session_61,m00070,2025-02-10,Mobile deposit isn't working for me,mobile_app_issues
+u00096,session_61,m00096,2025-11-19,need tax documents,statement_request
+u00003,session_24,m00003,2025-02-19,"I want to cancel my account, what's the process",account_closure
+u00061,session_103,m00061,2025-08-02,What's the minimum credit score for a car loan?,loan_application
+u00011,session_142,m00011,2025-03-10,close account,account_closure
+u00121,session_163,m00121,2025-12-09,is there a fee for using an out-of-network atm?,background
+u00144,session_155,m00144,2025-08-08,What is a good credit score?,background
+u00054,session_16,m00054,2025-12-16,cant log in,password_reset
+u00107,session_10,m00107,2025-04-07,"Your app is so slow, please fix it",background
+u00097,session_106,m00097,2025-03-30,transaction history,statement_request
+u00036,session_139,m00036,2025-04-17,THERE'S A FRAUDULENT TRANSACTION ON MY ACCOUNT,card_dispute
+u00049,session_61,m00049,2025-01-22,"My password isn't working, what do I do",password_reset
+u00113,session_32,m00113,2025-06-24,What's the routing number for wire transfers?,background
+u00132,session_110,m00132,2025-11-15,What ID do I need to open an account?,background
+u00044,session_172,m00044,2025-04-18,fraud on my card,card_dispute
+u00131,session_114,m00131,2025-10-19,Can I schedule an appointment with a banker?,background
+u00117,session_1,m00117,2025-11-17,How do I refer a friend for a bonus?,background
+u00055,session_28,m00055,2025-07-31,forgot pw,password_reset
+u00084,session_73,m00084,2025-03-01,"My wire transfer failed, what happened",wire_transfer
+u00098,session_106,m00098,2025-01-18,WHY WAS I CHARGED AN OVERDRAFT FEE?,overdraft
+u00067,session_150,m00067,2025-02-06,I can't log into the app on my phone,mobile_app_issues
+u00013,session_170,m00013,2025-10-28,ACCOUNT CLOSURE,account_closure
+u00047,session_2,m00047,2025-11-03,How do I reset my online banking password?,password_reset
+u00119,session_114,m00119,2025-11-12,What's your routing number?,background
+u00035,session_156,m00035,2025-11-22,I want to dispute a charge on my card,card_dispute
+u00110,session_112,m00110,2025-10-28,DO YOU HAVE A BRANCH NEAR DOWNTOWN,background
+u00022,session_146,m00022,2025-05-23,why is my acct locked,account_closed_unexpectedly
+u00142,session_98,m00142,2025-01-16,Can I freeze my card temporarily?,background
+u00101,session_118,m00101,2025-09-03,Can I opt out of overdraft coverage?,overdraft
+u00007,session_40,m00007,2025-03-28,Can I close a joint account by myself?,account_closure
+u00137,session_139,m00137,2025-05-06,How do I unsubscribe from marketing emails?,background
+u00033,session_68,m00033,2025-08-16,INTREST RATE,apr_fees
+u00120,session_44,m00120,2025-12-17,How do I order a replacement debit card?,background
+u00043,session_177,m00043,2025-04-24,dispute a charge,card_dispute

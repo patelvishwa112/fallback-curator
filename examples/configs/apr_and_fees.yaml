@@ -1,0 +1,16 @@
+# Example QueryProfile stressing spec §43's "handling short utterances"
+# case: the topic itself is often expressed as a single word ("APR",
+# "fees") with almost no semantic context.
+topic: "APR and account fees"
+description: "Customer wants to understand interest rates, APR, or account fees and charges."
+positive_examples:
+  - "What is the APR on my credit card?"
+  - "How much are your account maintenance fees?"
+negative_examples:
+  - "Why was I charged an overdraft fee?"
+keywords:
+  - "apr"
+  - "apy"
+  - "fee"
+  - "interest rate"
+max_examples: 20
