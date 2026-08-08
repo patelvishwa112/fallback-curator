@@ -47,4 +47,8 @@ class SentenceTransformersProvider:
 
     @property
     def dim(self) -> int:
+        # sentence-transformers>=5 renamed this method; support both since
+        # we only pin >=3.0.
+        if hasattr(self.model, "get_embedding_dimension"):
+            return self.model.get_embedding_dimension()
         return self.model.get_sentence_embedding_dimension()

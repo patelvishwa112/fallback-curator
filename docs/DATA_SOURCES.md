@@ -73,7 +73,7 @@ data_source:
 ```
 
 ```bash
-pip install fallback-curator[bigquery]
+pip install -e ".[bigquery]"   # from a clone; or add `@ git+https://github.com/patelvishwa112/fallback-curator.git` if installing standalone
 gcloud auth application-default login   # one-time, or set credentials_path / GOOGLE_APPLICATION_CREDENTIALS
 ```
 
@@ -130,7 +130,7 @@ data_source:
 ```
 
 ```bash
-pip install fallback-curator[sql]
+pip install -e ".[sql]"   # from a clone; or add `@ git+https://github.com/patelvishwa112/fallback-curator.git` if installing standalone
 pip install psycopg2-binary          # + whatever driver your database needs -- SQLAlchemy doesn't bundle drivers
 export FALLBACK_CURATOR_DB_URL="postgresql://user:pass@host:5432/db"
 ```

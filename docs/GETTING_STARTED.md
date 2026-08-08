@@ -2,16 +2,27 @@
 
 ## Install
 
+Not on PyPI yet. The example query profiles used throughout this guide
+live in the repo itself (not inside the installed package), so clone
+rather than `pip install` a bare dependency:
+
 ```bash
+git clone https://github.com/patelvishwa112/fallback-curator.git
+cd fallback-curator
 python -m venv .venv && source .venv/bin/activate   # or your preferred env manager
-pip install fallback-curator[embeddings,ui]
+pip install -e ".[embeddings,ui]"
 ```
 
 Extras are opt-in (see the table in [README.md](../README.md#install)).
 If you only want to experiment with the lexical stages first (no ML
 model download, fastest possible iteration), the base install
-(`pip install fallback-curator`) works standalone — set `semantic.enabled:
-false` in your config and everything still runs end to end.
+(`pip install -e .`) works standalone — set `semantic.enabled: false` in
+your config and everything still runs end to end.
+
+Just want the library in an existing project, no repo clone? `pip install
+"fallback-curator[embeddings,ui] @ git+https://github.com/patelvishwa112/fallback-curator.git"`
+works too — you'll write your own `QueryProfile` in Python instead of
+copying the bundled example YAMLs (see the README's Quickstart section).
 
 ## 60-second quickstart
 
@@ -20,7 +31,7 @@ Nothing to configure yet — this uses the bundled synthetic sample dataset
 "financial company" fallback utterances):
 
 ```bash
-fallback-curator doctor --config balanced
+fallback-curator doctor
 fallback-curator run --profile examples/configs/account_closure.yaml
 ```
 
@@ -88,9 +99,9 @@ defaults to `false`, i.e. genuinely opt-in). See
 endpoint.
 
 ```bash
-pip install fallback-curator[embeddings]     # local sentence-transformers/transformers models
-pip install fallback-curator[llm]            # any OpenAI-compatible endpoint for verification
-export OPENAI_API_KEY=sk-...                 # only if models.llm.base_url points at a hosted provider
+pip install -e ".[embeddings]"     # local sentence-transformers/transformers models
+pip install -e ".[llm]"            # any OpenAI-compatible endpoint for verification
+export OPENAI_API_KEY=sk-...       # only if models.llm.base_url points at a hosted provider
 ```
 
 ## Project layout

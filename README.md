@@ -45,8 +45,10 @@ way, written for readers who aren't already deep in IR/ML terminology.
 
 ## Install
 
+Not on PyPI yet — install straight from GitHub:
+
 ```bash
-pip install fallback-curator[embeddings,ui]
+pip install "fallback-curator[embeddings,ui] @ git+https://github.com/patelvishwa112/fallback-curator.git"
 ```
 
 Extras are opt-in so the base install stays light:
@@ -67,15 +69,26 @@ for embeddings at all (see [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
 
 ## Quickstart
 
-Works immediately with a bundled synthetic sample dataset — no data setup, no API keys:
+The example query profiles and configs referenced below live in the repo,
+not in the installed package, so the fastest way to see it work end to end
+is to clone rather than `pip install` a bare library dependency:
 
 ```bash
-fallback-curator doctor --config balanced
+git clone https://github.com/patelvishwa112/fallback-curator.git
+cd fallback-curator
+pip install -e ".[embeddings,clustering,ui]"
+
+fallback-curator doctor
 fallback-curator run --profile examples/configs/account_closure.yaml
 fallback-curator serve   # interactive UI at http://127.0.0.1:8420
 ```
 
-Or from Python:
+No data setup, no API keys — `doctor` and `run` both work immediately
+against the bundled synthetic sample dataset.
+
+Using it as a library instead? The bundled sample dataset ships inside the
+package either way, but a `QueryProfile` for your own topic is just a few
+fields you construct in Python — no repo clone needed:
 
 ```python
 from fallback_curator import (
